@@ -59,7 +59,8 @@ body[data-view="admin"] #store-view{display:none}
 .cart-btn b:empty,.cart-btn b[data-n="0"]{display:none}
 
 /* hero */
-.hero{margin:18px 0 6px;border-radius:var(--r-lg);padding:44px 34px;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(251,248,243,.94) 0%,rgba(251,248,243,.78) 42%,rgba(251,248,243,.05) 78%),url('hero.jpg') center/cover no-repeat,#FCE9EE;display:grid;grid-template-columns:1fr;align-items:center;min-height:290px}
+.hero{margin:18px 0 6px;border-radius:var(--r-lg);padding:44px 34px;position:relative;overflow:hidden;background:#f9f3fa;display:grid;grid-template-columns:1fr;align-items:center;min-height:300px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url('hero.jpg') right top/auto 125% no-repeat;-webkit-mask-image:linear-gradient(to left,#000 55%,transparent 100%);mask-image:linear-gradient(to left,#000 55%,transparent 100%)}
 .hero h1{font-family:var(--serif);font-size:clamp(36px,6.2vw,62px);line-height:1.02;font-weight:700;color:var(--green-dark);margin-bottom:14px}
 .hero h1 em{font-style:italic;color:var(--pink-2);font-weight:600}
 .hero p{color:#5C6A60;max-width:420px;margin-bottom:22px;font-size:16px}
@@ -235,8 +236,9 @@ textarea.inp{min-height:84px;resize:vertical}
 .o-sum{font-weight:800;color:var(--green-dark);font-size:18px}
 .cfg{max-width:520px;margin:12vh auto;background:#fff;border-radius:var(--r-lg);padding:34px;text-align:center;box-shadow:var(--shadow-lg)}
 .cfg h2{font-family:var(--serif);color:var(--green-dark);font-size:30px;margin-bottom:8px}
+@media(min-width:720px) and (max-width:1100px){.hero>div{max-width:56%}}
 @media(max-width:420px){.logo{font-size:22px}.logo .i{width:26px;height:26px}.cart-btn{padding:9px 14px}}
-@media(max-width:719px){.hero{padding:30px 22px 26px;background:linear-gradient(180deg,rgba(251,248,243,.92) 0%,rgba(251,248,243,.72) 60%,rgba(251,248,243,.3) 100%),url('hero.jpg') center/cover no-repeat,#FCE9EE}}
+@media(max-width:719px){.hero{padding:190px 22px 26px}.hero::before{inset:0 0 auto 0;height:230px;background-size:cover;background-position:right top;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
